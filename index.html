@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TwitchChat Companion — Sign-in</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{display:flex;align-items:center;justify-content:center;
+      font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;
+      background:#0e0e10;color:#efeff1;text-align:center;padding:24px}
+    .card{max-width:440px}
+    h1{font-size:20px;margin:0 0 8px}
+    p{color:#adadb8;font-size:14px;line-height:1.5}
+    a.btn{display:inline-block;margin-top:16px;background:#9146ff;color:#fff;
+      text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Returning to TwitchChat Companion…</h1>
+    <p id="msg">Completing sign-in.</p>
+    <a id="manual" class="btn" style="display:none" href="#">Reopen the app</a>
+  </div>
+  <script>
+    (function () {
+      // Twitch returns the token in the URL fragment (#access_token=...),
+      // or an error in the query string. Forward whichever is present to
+      // the app's private scheme; ASWebAuthenticationSession captures it.
+      var payload = window.location.hash || window.location.search || "";
+      var target = "twitchchatcompanion://auth" + payload;
+      var btn = document.getElementById("manual");
+      btn.href = target;
+      window.location.replace(target);
+      setTimeout(function () {
+        document.getElementById("msg").textContent =
+          "If the app didn't reopen automatically, tap below.";
+        btn.style.display = "inline-block";
+      }, 1500);
+    })();
+  </script>
+</body>
+</html>
